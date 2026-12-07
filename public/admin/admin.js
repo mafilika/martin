@@ -26,16 +26,19 @@
   const upload = async (file) => { const fd = new FormData(); fd.append("file", await shrink(file), "upload.jpg"); return (await api("POST", "/upload", fd)).url; };
 
   // ---------- Login / setup ----------
-  function showLogin(note, setup) {
+  function showLogin(note, mode) {
     ST = null;
+    const setup = mode === "setup", reset = mode === "reset", both = setup || reset;
     const err = h("p", { class: "err", role: "alert" }, note || "");
-    const f = h("form", { class: "login" }, h("h1", {}, setup ? "Create admin account" : "Admin sign in"),
-      h("label", {}, "Email", h("input", { name: "email", type: "email", required: true, autocomplete: "username" })),
-      h("label", {}, "Password" + (setup ? " (12+ characters)" : ""), h("input", { name: "password", type: "password", required: true, minlength: setup ? 12 : 1, autocomplete: setup ? "new-password" : "current-password" })),
-      setup && h("label", {}, "Setup token", h("small", {}, "The SETUP_TOKEN value from your Netlify environment variables"), h("input", { name: "token", type: "password", required: true, autocomplete: "off" })),
-      err, h("button", { class: "btn gold", type: "submit" }, setup ? "Create account" : "Sign in"),
-      h("button", { class: "btn line", type: "button", onclick: () => showLogin("", !setup) }, setup ? "Back to sign in" : "First-time setup"));
-    f.addEventListener("submit", async (e) => { e.preventDefault(); err.textContent = ""; try { await api("POST", setup ? "/setup" : "/login", Object.fromEntries(new FormData(f))); await load(); } catch (x) { err.textContent = x.message; } });
+    const f = h("form", { class: "login" }, h("h1", {}, setup ? "Create admin account" : reset ? "Reset password" : "Admin sign in"),
+      h("label", {}, reset ? "Email (leave blank to keep the current one)" : "Email", h("input", { name: "email", type: "email", required: !reset, autocomplete: "username" })),
+      h("label", {}, (reset ? "New password" : "Password") + (both ? " (12+ characters)" : ""), h("input", { name: "password", type: "password", required: true, minlength: both ? 12 : 1, autocomplete: both ? "new-password" : "current-password" })),
+      both && h("label", {}, reset ? "Reset token" : "Setup token", h("small", {}, "The SETUP_TOKEN value from your Netlify environment variables"), h("input", { name: "token", type: "password", required: true, autocomplete: "off" })),
+      err, h("button", { class: "btn gold", type: "submit" }, setup ? "Create account" : reset ? "Reset password" : "Sign in"),
+      !both && h("button", { class: "btn line", type: "button", onclick: () => showLogin("", "reset") }, "Forgot password?"),
+      !both && h("button", { class: "btn line", type: "button", onclick: () => showLogin("", "setup") }, "First-time setup"),
+      both && h("button", { class: "btn line", type: "button", onclick: () => showLogin() }, "Back to sign in"));
+    f.addEventListener("submit", async (e) => { e.preventDefault(); err.textContent = ""; try { await api("POST", setup ? "/setup" : reset ? "/reset" : "/login", Object.fromEntries(new FormData(f))); await load(); } catch (x) { err.textContent = x.message; } });
     root.replaceChildren(f);
   }
 
@@ -43,7 +46,7 @@
   const SETTINGS = {
     home: ["Homepage content", [["home.heroTitle", "Hero headline"], ["home.heroText", "Hero text", "textarea"], ["home.heroImage", "Hero background image", "image"], ["home.why", "Why choose us (one per line, format Title: description)", "lines"], ["home.ctaTitle", "Call-to-action headline"], ["home.ctaText", "Call-to-action text", "textarea"]]],
     about: ["About page", [["about.intro", "Company introduction", "textarea"], ["about.mission", "Mission", "textarea"], ["about.vision", "Vision", "textarea"], ["about.values", "Values (one per line, format Name: description)", "lines"], ["about.why", "Why customers should choose us (one per line)", "lines"]]],
-    company: ["Company and contact details", [["business.name", "Business name"], ["business.tagline", "Tagline"], ["business.phone", "Phone number"], ["business.phone2", "Second phone / WhatsApp number"], ["business.email", "Business email"], ["business.address", "Business address", "textarea"], ["business.areas", "Service areas (one per line)", "lines"], ["business.hours", "Business hours"]]],
+    company: ["Company and contact details", [["business.name", "Business name"], ["business.shortName", "Short name (shown in the menu)"], ["business.contactName", "Contact person"], ["business.tagline", "Tagline"], ["business.phone", "Phone number"], ["business.phone2", "Second phone / WhatsApp number"], ["business.email", "Business email"], ["business.address", "Business address", "textarea"], ["business.areas", "Service areas (one per line)", "lines"], ["business.hours", "Business hours"]]],
     whatsapp: ["WhatsApp settings", [["business.whatsapp", "WhatsApp number (digits with country code, e.g. 27821234567)"], ["business.whatsappMessage", "Default message", "textarea"]]],
     social: ["Social media", [["social.facebook", "Facebook page URL"], ["social.instagram", "Instagram URL"], ["social.tiktok", "TikTok URL"], ["social.linkedin", "LinkedIn URL"]]],
     seo: ["SEO", ["home", "about", "services", "projects", "contact"].flatMap((p) => [[`seo.${p}.title`, `${p[0].toUpperCase() + p.slice(1)} page title`], [`seo.${p}.description`, `${p[0].toUpperCase() + p.slice(1)} meta description`, "textarea"]]).concat([["seo.analyticsId", "Google Analytics measurement ID (G-XXXXXXXX)"]])],
@@ -134,7 +137,7 @@
   const NAV = [["overview", "Dashboard"], ["leads", "Enquiries"], ["home", "Homepage"], ["about", "About page"], ["services", "Services"], ["projects", "Projects"], ["testimonials", "Testimonials"], ["faqs", "FAQs"], ["company", "Company and contact"], ["whatsapp", "WhatsApp"], ["seo", "SEO"], ["social", "Social media"], ["settings", "Website settings"], ["account", "Admin account"]];
   function render() {
     const main = h("main", {}, view === "overview" ? overviewView() : view === "leads" ? leadsView() : view === "account" ? accountView() : ITEMS[view] ? itemsView(view) : settingsView(view));
-    root.replaceChildren(h("div", { class: "app" }, h("nav", { class: "side", "aria-label": "Admin" }, h("b", {}, "Chriss Carpentry Works"), NAV.map(([k, l]) => h("button", { class: k === view ? "on" : "", onclick: () => { view = k; render(); } }, l)),
+    root.replaceChildren(h("div", { class: "app" }, h("nav", { class: "side", "aria-label": "Admin" }, h("b", {}, "Martin Painting & Building"), NAV.map(([k, l]) => h("button", { class: k === view ? "on" : "", onclick: () => { view = k; render(); } }, l)),
       h("button", { onclick: async () => { await api("POST", "/logout").catch(() => {}); showLogin("You have been signed out."); } }, "Sign out")), main));
   }
   async function load() { user = (await api("GET", "/me")).email; ST = await api("GET", "/bootstrap"); render(); }
