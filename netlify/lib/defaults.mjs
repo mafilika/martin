@@ -1,0 +1,98 @@
+// Default content from the Chriss Carpentry Works flyer. Anything not on the flyer is a placeholder or left blank.
+export const DEFAULT_SITE = {
+  business: {
+    name: "Chriss Carpentry Works",
+    tagline: "Quality Work, Done Right",
+    phone: "084 451 0499",
+    phone2: "082 475 4934",
+    whatsapp: "27844510499",
+    whatsappMessage: "Hello Chriss Carpentry Works, I found your website and would like a free quotation. Please assist me.",
+    email: "",
+    address: "Serving all over Johannesburg",
+    areas: ["All over Johannesburg"],
+    hours: "",
+  },
+  social: { facebook: "", instagram: "", tiktok: "", linkedin: "" },
+  home: {
+    heroTitle: "Quality Work, Done Right.",
+    heroText: "Fitted cupboards, ceilings, laminated flooring, decking, drywalling, cornices and painting, all over Johannesburg. Call or WhatsApp for a free quotation.",
+    heroImage: "",
+    why: [
+      "Quality work, done right: Careful measuring, neat fitting and a clean finish on every job.",
+      "Free quotations: Tell us what you need and we will quote you at no cost.",
+      "All over Johannesburg: We come to you, wherever you are in Johannesburg.",
+      "One contact for the whole job: Cupboards, ceilings, floors, decking, drywalling, cornices and painting.",
+    ],
+    ctaTitle: "Need a free quotation?",
+    ctaText: "Call or WhatsApp us, or send your details online. We will get back to you.",
+  },
+  about: {
+    intro: "Chriss Carpentry Works provides carpentry and interior finishing services all over Johannesburg, from fitted cupboards and ceilings to flooring, decking, drywalling, cornices and painting. [Add your own company story in the admin dashboard.]",
+    mission: "To deliver quality carpentry and finishing work, done right the first time, at a fair price.",
+    vision: "To be the carpentry and finishing contractor Johannesburg homeowners call first and recommend to others.",
+    values: [
+      "Quality work: We take pride in neat, accurate fitting.",
+      "Done right: We aim to get it right the first time.",
+      "Honest quotations: Free, clear quotes before work begins.",
+      "Reliability: We do what we say we will do.",
+      "Customer satisfaction: A good result for you is the goal of every job.",
+    ],
+    why: [
+      "Seven services handled by one contact",
+      "Free quotations by phone, WhatsApp or online form",
+      "Service all over Johannesburg",
+    ],
+  },
+  seo: {
+    analyticsId: "",
+    home: { title: "Chriss Carpentry Works | Cupboards, Ceilings, Flooring & Decking in Johannesburg", description: "Fitted cupboards, ceilings, laminated flooring, decking, drywalling, cornices and painting all over Johannesburg. Free quotations from Chriss Carpentry Works." },
+    about: { title: "About Chriss Carpentry Works | Carpenters in Johannesburg", description: "Chriss Carpentry Works delivers quality carpentry and finishing work, done right, all over Johannesburg." },
+    services: { title: "Carpentry Services Johannesburg | Cupboards, Ceilings, Flooring, Decking | Chriss Carpentry Works", description: "Fitted cupboards, suspended ceilings, laminated flooring, decking, drywalling, polystyrene cornices and painting in Johannesburg. Request a free quotation." },
+    projects: { title: "Our Work | Chriss Carpentry Works", description: "See fitted cupboards, ceilings, flooring, decking, drywalling, cornices and painting work by Chriss Carpentry Works." },
+    contact: { title: "Contact & Free Quotation | Chriss Carpentry Works Johannesburg", description: "Call or WhatsApp 084 451 0499 or 082 475 4934, or request a free carpentry quotation online. Serving all over Johannesburg." },
+  },
+  settings: { siteUrl: "" },
+};
+
+const svc = (slug, title, summary, description, benefits, image = "") => ({
+  kind: "services",
+  data: { slug, title, summary, description, benefits, image, whatsappMessage: `Hello Chriss Carpentry Works, I would like a free quotation for ${title.toLowerCase()}.` },
+});
+
+export const DEFAULT_ITEMS = [
+  svc("fitted-cupboards", "Fitted Cupboards", "Built-in cupboards made to fit your space.",
+    "We design and fit cupboards to suit your room, from bedroom built-ins to storage cupboards. Tell us the space you have and what you need to store, and we will quote you.",
+    ["Cupboards fitted to your measurements", "Bedroom and storage cupboards", "Neat finishing and clean edges", "Free quotation"], "/assets/images/fitted-cupboards.jpg"),
+  svc("ceilings", "Ceilings & Suspended Ceilings", "New ceilings and suspended ceilings for homes and rooms.",
+    "We install ceilings and suspended ceilings to give rooms a clean, finished look. Share the room sizes and we will provide a clear quotation.",
+    ["Ceilings and suspended ceilings", "Clean, even finish", "New installations and replacements", "Free quotation"]),
+  svc("laminated-flooring", "Laminated Flooring", "Laminated floors fitted neatly in rooms of any size.",
+    "We supply and fit laminated flooring, or fit flooring you have already chosen. Send us the room sizes and we will quote you.",
+    ["Laminated flooring installation", "Neat cutting and fitting", "Suitable for bedrooms and living areas", "Free quotation"]),
+  svc("decking", "Decking", "Decks for patios, gardens and outdoor living areas.",
+    "We build decking for outdoor areas so you can make more of your yard or patio. Tell us the area and what you have in mind.",
+    ["Decks for patios and gardens", "Solid, neat construction", "Built to suit your space", "Free quotation"]),
+  svc("drywalling", "Drywalling", "Drywall partitions and walls for homes and offices.",
+    "We do drywalling for new partitions, walls and room divisions. Describe what you want to build or change and we will quote you.",
+    ["Drywall partitions and walls", "Room divisions", "Clean finishing, ready for painting", "Free quotation"]),
+  svc("cornices", "Polystyrene Cornices", "Cornices that give ceilings a finished look.",
+    "We fit polystyrene cornices where walls meet the ceiling for a smooth, finished look. Send us the room sizes for a quotation.",
+    ["Polystyrene cornice installation", "Neat joints and finish", "Works with new or existing ceilings", "Free quotation"]),
+  svc("painting", "Painting Work", "Interior painting to finish your project properly.",
+    "We paint walls, ceilings and woodwork to complete your project or refresh a room. Tell us what needs painting and we will quote you.",
+    ["Walls, ceilings and woodwork", "Careful preparation", "Clean, even finish", "Free quotation"]),
+  { kind: "projects", data: { title: "Fitted cupboards", category: "Fitted Cupboards", description: "Fitted cupboards installed by Chriss Carpentry Works. Add the location and more photos in the admin dashboard.", location: "", completed: "", images: ["/assets/images/fitted-cupboards.jpg"], placeholder: false } },
+  ...["Ceilings & Suspended Ceilings", "Laminated Flooring", "Decking", "Drywalling", "Polystyrene Cornices", "Painting Work"].map((c) => ({
+    kind: "projects",
+    data: { title: `Sample ${c} project (placeholder)`, category: c, description: "Placeholder entry. Replace this with a real project and photos in the admin dashboard.", location: "", completed: "", images: [], placeholder: true },
+  })),
+  ...[
+    ["What services does Chriss Carpentry Works offer?", "We offer fitted cupboards, ceilings and suspended ceilings, laminated flooring, decking, drywalling, polystyrene cornices and painting work."],
+    ["Do you make and fit cupboards?", "Yes. We do fitted cupboards made to suit your space. Send us the room details for a free quotation."],
+    ["Do you install ceilings and suspended ceilings?", "Yes. We install ceilings and suspended ceilings, and fit polystyrene cornices."],
+    ["Do you install laminated flooring and decking?", "Yes. We fit laminated flooring and build decking for outdoor areas."],
+    ["Do you do drywalling and painting?", "Yes. We do drywalling for partitions and walls, and painting work to finish the job."],
+    ["Are your quotations free?", "Yes. We offer free quotations. Call, WhatsApp or use the quotation form on the Contact page."],
+    ["Which areas do you service?", "We work all over Johannesburg. If you are unsure whether we cover your area, send us a message and we will confirm."],
+  ].map(([question, answer]) => ({ kind: "faqs", data: { question, answer } })),
+];
