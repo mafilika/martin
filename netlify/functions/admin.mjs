@@ -76,6 +76,21 @@ export default async (req, context) => {
       if (!a) return fail(403, "Setup is already complete.");
       return json({ ok: true }, 201, { "set-cookie": makeCookie(a) });
     }
+    // Forgotten password: the site owner proves ownership with SETUP_TOKEN (set in Netlify), then chooses a new password.
+    if (method === "POST" && route === "/reset") {
+      if (await tooMany("reset", ip, 5, 60)) return fail(429, "Too many attempts. Try again later.");
+      await hit("reset", ip);
+      const b = (await readJson(req)) || {}, expected = process.env.SETUP_TOKEN || "";
+      if (expected.length < 16 || !safeEqual(b.token || "", expected)) return fail(403, "Invalid reset token.");
+      const a = await getAdmin();
+      if (!a) return fail(400, "No admin account exists yet. Use First-time setup.");
+      const pw = String(b.password || ""), em = clean(b.email, 150).toLowerCase();
+      if (pw.length < 12) return fail(400, "Password must be at least 12 characters.");
+      if (em && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(em)) return fail(400, "Enter a valid email.");
+      const next = { ...a, pass_hash: await hashPassword(pw), email: em || a.email };
+      await saveAdmin(next);
+      return json({ ok: true }, 200, { "set-cookie": makeCookie(next) });
+    }
     if (method === "POST" && route === "/login") {
       if (await tooMany("login", ip, 5, 15)) return fail(429, "Too many failed attempts. Try again in 15 minutes.");
       const b = (await readJson(req)) || {};
